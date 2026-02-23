@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student Registration - Health & Fitness Tracker">
+    <meta name="author" content="Pratiksha Paunikar">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon.png">
+    <title>Join as Student | Health & Fitness Tracker</title>
+    <!-- Custom CSS -->
+    <link href="dist/css/style.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f5fa;
+        }
+        .auth-wrapper {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .auth-box {
+            max-width: 1400px !important; /* Increased width */
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+        .modal-bg-img {
+            background-size: cover !important;
+            background-position: center !important;
+            position: relative;
+        }
+        .overlay-gradient {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            height: 100%;
+            width: 100%;
+            padding: 30px 25px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        /* Scrollbar for left panel */
+        .overlay-gradient::-webkit-scrollbar {
+            width: 4px;
+        }
+        .overlay-gradient::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .overlay-gradient::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.25);
+        }
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        .feature-icon i {
+            color: white;
+            width: 18px;
+            height: 18px;
+        }
+        .feature-text {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 3px;
+        }
+        .stat-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+        }
+        .form-container {
+            padding: 25px 25px;
+            background: white;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        /* Custom scrollbar for form container */
+        .form-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .form-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .form-container::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        .logo-icon i {
+            color: white;
+            width: 24px;
+            height: 24px;
+        }
+        .form-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .form-subtitle {
+            color: #6c757d;
+            font-size: 13px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #495057;
+            margin: 15px 0 12px 0;
+            padding-left: 8px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 6px;
+            width: 18px;
+            height: 18px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+        .form-row-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-label {
+            font-weight: 500;
+            font-size: 12px;
+            color: #495057;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .form-label span.required {
+            color: #ff4d4d;
+            margin-left: 3px;
+        }
+        .form-control, .form-select {
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0 12px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            width: 100%;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        .form-hint {
+            font-size: 10px;
+            color: #6c757d;
+            margin-top: 4px;
+            display: block;
+        }
+        .input-icon-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            width: 16px;
+            height: 16px;
+        }
+        .input-icon-group .form-control {
+            padding-left: 40px;
+        }
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            height: 48px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            margin: 10px 0 12px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            font-size: 13px;
+        }
+        .login-link a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .terms-check {
+            margin: 10px 0 5px;
+        }
+        .terms-check label {
+            font-size: 12px;
+            color: #495057;
+        }
+        .form-check-input {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .badge-optional {
+            background: #e9ecef;
+            color: #6c757d;
+            font-size: 9px;
+            font-weight: normal;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+        /* Compact left panel */
+        .compact-list {
+            margin-top: 15px;
+        }
+        .compact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .compact-item i {
+            width: 14px;
+            height: 14px;
+            color: #4ECDC4;
+            margin-right: 8px;
+        }
+        .compact-item span {
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="preloader">
+            <div class="lds-ripple">
+                <div class="lds-pos"></div>
+                <div class="lds-pos"></div>
+            </div>
+        </div>
+
+        <div class="auth-wrapper d-flex no-block justify-content-center align-items-center">
+            <div class="auth-box row g-0">
+                <!-- Left Side - Features Panel (Now Wider) -->
+                <div class="col-lg-5 col-md-5 modal-bg-img p-0" style="background-image: url(assets/images/big/health-students.jpg);">
+                    <div class="overlay-gradient">
+                        <div>
+                            <div class="logo-area">
+                                <div class="logo-icon">
+                                    <i data-feather="heart"></i>
+                                </div>
+                                <h3 class="text-white mb-0" style="font-weight: 600;">FitStudent</h3>
+                            </div>
+                            
+                            <h2 class="text-white mb-3" style="font-size: 24px; font-weight: 700;">Start Your Wellness Journey Today!</h2>
+                            
+                            <!-- Stats Cards -->
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number">2,450+</div>
+                                    <div class="stat-label">Active Students</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">85%</div>
+                                    <div class="stat-label">Meet Goals</div>
+                                </div>
+                            </div>
+
+                            <!-- Features in Compact Grid -->
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i data-feather="activity"></i>
+                                </div>
+                                <span class="feature-text">Track daily steps & activities</span>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i data-feather="moon"></i>
+                                </div>
+                                <span class="feature-text">Monitor sleep patterns</span>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i data-feather="coffee"></i>
+                                </div>
+                                <span class="feature-text">Log meals & calories</span>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i data-feather="trending-up"></i>
+                                </div>
+                                <span class="feature-text">Interactive progress charts</span>
+                            </div>
+                            
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i data-feather="award"></i>
+                                </div>
+                                <span class="feature-text">Earn badges & achievements</span>
+                            </div>
+
+                            <!-- Quick Benefits -->
+                            <div class="compact-list">
+                                <div class="compact-item">
+                                    <i data-feather="check-circle"></i>
+                                    <span>Free for all students</span>
+                                </div>
+                                <div class="compact-item">
+                                    <i data-feather="check-circle"></i>
+                                    <span>Personalized health insights</span>
+                                </div>
+                                <div class="compact-item">
+                                    <i data-feather="check-circle"></i>
+                                    <span>Compete with friends</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <span class="badge bg-white text-dark px-3 py-2 rounded-pill" style="font-size: 11px;">
+                                    <i data-feather="check" style="width:12px;height:12px;margin-right:4px;"></i>
+                                    Join your campus wellness community
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Registration Form (Now Wider) -->
+                <div class="col-lg-7 col-md-7 p-0">
+                    <div class="form-container">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="logo-icon me-2">
+                                <i data-feather="user-plus"></i>
+                            </div>
+                            <div>
+                                <h3 class="form-title">Student Registration</h3>
+                            </div>
+                        </div>
+                        <p class="form-subtitle">Fill in your details to create your fitness account</p>
+
+                        <form action="register-student.php" method="POST">
+                            <!-- Personal Information - 3 Columns -->
+                            <div class="section-title">
+                                <i data-feather="user"></i> Personal Information
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name <span class="required">*</span></label>
+                                    <div class="input-icon-group">
+                                        <i data-feather="user" class="input-icon"></i>
+                                        <input class="form-control" type="text" name="fullname" placeholder="Your full name" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Roll Number <span class="required">*</span></label>
+                                    <input class="form-control" type="text" name="rollno" placeholder="CS2021001" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth <span class="required">*</span></label>
+                                    <input class="form-control" type="date" name="dob" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Department <span class="required">*</span></label>
+                                    <select class="form-select" name="department" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Information Technology">IT</option>
+                                        <option value="Mechanical Engineering">Mechanical</option>
+                                        <option value="Electrical Engineering">Electrical</option>
+                                        <option value="Civil Engineering">Civil</option>
+                                        <option value="Biotechnology">Biotech</option>
+                                        <option value="Business Administration">Business</option>
+                                        <option value="Sciences">Sciences</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Year <span class="required">*</span></label>
+                                    <select class="form-select" name="year" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="1">1st Year</option>
+                                        <option value="2">2nd Year</option>
+                                        <option value="3">3rd Year</option>
+                                        <option value="4">4th Year</option>
+                                        <option value="PG">Post Graduate</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Gender</label>
+                                    <select class="form-select" name="gender">
+                                        <option value="" selected>Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">College Email <span class="required">*</span></label>
+                                    <div class="input-icon-group">
+                                        <i data-feather="mail" class="input-icon"></i>
+                                        <input class="form-control" type="email" name="email" placeholder="you@university.edu" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Height (cm)</label>
+                                    <input class="form-control" type="number" name="height" placeholder="170" step="0.1">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Weight (kg)</label>
+                                    <input class="form-control" type="number" name="weight" placeholder="65" step="0.1">
+                                </div>
+                            </div>
+
+                            <!-- Fitness Goals - 3 Columns -->
+                            <div class="section-title">
+                                <i data-feather="target"></i> Fitness Goals <span class="badge-optional">Optional</span>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Daily Steps Goal</label>
+                                    <input class="form-control" type="number" name="step_goal" placeholder="10000" value="10000">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Daily Calories Goal</label>
+                                    <input class="form-control" type="number" name="calorie_goal" placeholder="2200" value="2200">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Sleep Goal (hours)</label>
+                                    <input class="form-control" type="number" name="sleep_goal" placeholder="8" value="8" step="0.5">
+                                </div>
+                            </div>
+
+                            <!-- Account Security - 2 Columns -->
+                            <div class="section-title">
+                                <i data-feather="lock"></i> Account Security
+                            </div>
+                            
+                            <div class="form-row-two">
+                                <div class="form-group">
+                                    <label class="form-label">Password <span class="required">*</span></label>
+                                    <div class="input-icon-group">
+                                        <i data-feather="lock" class="input-icon"></i>
+                                        <input class="form-control" type="password" name="password" placeholder="Create password" required minlength="8">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Confirm Password <span class="required">*</span></label>
+                                    <div class="input-icon-group">
+                                        <i data-feather="lock" class="input-icon"></i>
+                                        <input class="form-control" type="password" name="confirm_password" placeholder="Confirm password" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <span class="form-hint">🔒 Minimum 8 characters</span>
+                                </div>
+                            </div>
+
+                            <!-- Terms (Compact) -->
+                            <div class="form-row-two">
+                                <div class="terms-check">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="terms" id="terms" required>
+                                        <label class="form-check-label" for="terms">
+                                            Accept Terms & Privacy Policy <span class="required">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="terms-check">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="updates" id="updates">
+                                        <label class="form-check-label" for="updates">
+                                            Receive health tips (optional)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-register">
+                                Create Account <i data-feather="arrow-right" style="width: 16px; height: 16px; margin-left: 6px;"></i>
+                            </button>
+
+                            <div class="login-link">
+                                Already have an account? <a href="student-login.php">Sign In</a>
+                            </div>
+
+                            <div class="text-center">
+                                <small class="text-muted">© 2023 Health & Fitness Tracker</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/libs/jquery/dist/jquery.min.js "></script>
+    <script src="assets/libs/popper.js/dist/umd/popper.min.js "></script>
+    <script src="assets/libs/bootstrap/dist/js/bootstrap.min.js "></script>
+    <script src="assets/libs/feather-icons/dist/feather.min.js"></script>
+    
+    <script>
+        $(".preloader").fadeOut();
+        feather.replace(); 
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="password"]').value;
+            const confirm = document.querySelector('input[name="confirm_password"]').value;
+            
+            if(password !== confirm) {
+                e.preventDefault();
+                alert('❌ Passwords do not match! Please try again.');
+            }
+        });
+    </script>
+</body>
+
+</html>

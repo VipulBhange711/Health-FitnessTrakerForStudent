@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Health Worker Registration - Health & Fitness Tracker">
+    <meta name="author" content="Pratiksha Paunikar">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon.png">
+    <title>Join as Health Worker | Health & Fitness Tracker</title>
+    <!-- Custom CSS -->
+    <link href="dist/css/style.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+        }
+        .auth-wrapper {
+            background: linear-gradient(145deg, #0B4F6C 0%, #1C5A7A 50%, #2D6A8F 100%) !important;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .auth-box {
+            max-width: 1400px !important; /* Increased from 1100px */
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            margin: 0 auto;
+        }
+        .modal-bg-img {
+            background-size: cover !important;
+            background-position: center !important;
+            position: relative;
+        }
+        .overlay-professional {
+            background: linear-gradient(145deg, rgba(11, 79, 108, 0.97) 0%, rgba(28, 90, 122, 0.95) 100%);
+            height: 100%;
+            width: 100%;
+            padding: 30px 25px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        .professional-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 100px;
+            padding: 8px 16px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .professional-badge i {
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-weight: 400;
+        }
+        .responsibilities-list {
+            margin-top: 25px;
+        }
+        .responsibility-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: white;
+        }
+        .responsibility-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ECDC4;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        .form-container {
+            padding: 30px 30px;
+            background: white;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        /* Custom scrollbar for form container */
+        .form-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .form-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .form-container::-webkit-scrollbar-thumb {
+            background: #0B4F6C;
+            border-radius: 10px;
+        }
+        .professional-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .logo-icon-professional {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #0B4F6C 0%, #1C5A7A 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        .logo-icon-professional i {
+            color: white;
+            width: 26px;
+            height: 26px;
+        }
+        .professional-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 3px;
+        }
+        .professional-subtitle {
+            color: #64748b;
+            font-size: 13px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0B4F6C;
+            margin: 15px 0 12px 0;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            color: #0B4F6C;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-label {
+            font-weight: 500;
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+        .required-star {
+            color: #ef4444;
+            margin-left: 4px;
+            font-size: 12px;
+        }
+        .form-control, .form-select {
+            height: 42px; /* Slightly shorter */
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            padding: 0 14px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+            width: 100%;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #0B4F6C;
+            box-shadow: 0 0 0 4px rgba(11, 79, 108, 0.1);
+            background: white;
+        }
+        textarea.form-control {
+            height: auto;
+            padding: 10px 14px;
+            resize: vertical;
+            min-height: 70px;
+        }
+        .input-hint {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 4px;
+            display: block;
+        }
+        .id-card-preview {
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            border: 2px dashed #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .id-card-preview:hover {
+            background: #e2e8f0;
+            border-color: #0B4F6C;
+        }
+        .id-card-preview i {
+            width: 20px;
+            height: 20px;
+            color: #0B4F6C;
+            margin-right: 10px;
+        }
+        .verification-badge {
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            margin: 8px 0 10px;
+        }
+        .verification-badge i {
+            width: 12px;
+            height: 12px;
+            margin-right: 5px;
+            color: #92400e;
+        }
+        .btn-register-professional {
+            background: #0B4F6C;
+            color: white;
+            border: none;
+            height: 48px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            width: 100%;
+            margin: 15px 0 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-register-professional:hover {
+            background: #1C5A7A;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(11, 79, 108, 0.3);
+            color: white;
+        }
+        .btn-register-professional i {
+            width: 16px;
+            height: 16px;
+            margin-left: 6px;
+        }
+        .login-link {
+            text-align: center;
+            margin: 15px 0 0;
+            padding-top: 15px;
+            border-top: 2px solid #e2e8f0;
+            font-size: 13px;
+        }
+        .login-link a {
+            color: #0B4F6C;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            margin: 10px 0;
+        }
+        .checkbox-wrapper input {
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            margin-top: 2px;
+            accent-color: #0B4F6C;
+        }
+        .checkbox-wrapper label {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.4;
+        }
+        .role-badge {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 3px 8px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+        /* Make left panel scrollable */
+        .left-panel-scroll {
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        .left-panel-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .left-panel-scroll::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .left-panel-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+        /* Three column layout for some sections */
+        .form-row-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="preloader">
+            <div class="lds-ripple">
+                <div class="lds-pos"></div>
+                <div class="lds-pos"></div>
+            </div>
+        </div>
+
+        <div class="auth-wrapper d-flex no-block justify-content-center align-items-center">
+            <div class="auth-box row g-0">
+                <!-- Left Side - Professional Info Panel (Now Scrollable) -->
+                <div class="col-lg-4 col-md-4 modal-bg-img p-0" style="background-image: url(assets/images/big/healthcare-professional.jpg);">
+                    <div class="overlay-professional left-panel-scroll">
+                        <div>
+                            <div class="professional-badge">
+                                <i data-feather="shield"></i>
+                                Verified Healthcare Portal
+                            </div>
+                            
+                            <h2 class="text-white mb-3" style="font-size: 24px; font-weight: 700;">Make a Difference in Student Health</h2>
+                            
+                            <p class="text-white-50 mb-3" style="font-size: 13px; line-height: 1.5;">
+                                Join our network of healthcare professionals dedicated to promoting wellness among students.
+                            </p>
+
+                            <!-- Stats Cards -->
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number">2,450+</div>
+                                    <div class="stat-label">Students Under Care</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">24</div>
+                                    <div class="stat-label">Active Health Workers</div>
+                                </div>
+                            </div>
+
+                            <!-- Key Responsibilities -->
+                            <div class="responsibilities-list">
+                                <div style="color: rgba(255,255,255,0.9); font-weight: 600; margin-bottom: 12px; font-size: 14px;">Your Responsibilities:</div>
+                                <div class="responsibility-item">
+                                    <span class="responsibility-dot"></span>
+                                    <span style="font-size: 13px;">Monitor student health metrics</span>
+                                </div>
+                                <div class="responsibility-item">
+                                    <span class="responsibility-dot"></span>
+                                    <span style="font-size: 13px;">Identify at-risk students</span>
+                                </div>
+                                <div class="responsibility-item">
+                                    <span class="responsibility-dot"></span>
+                                    <span style="font-size: 13px;">Conduct wellness programs</span>
+                                </div>
+                                <div class="responsibility-item">
+                                    <span class="responsibility-dot"></span>
+                                    <span style="font-size: 13px;">Provide health guidance</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Benefits -->
+                            <div style="margin-top: 25px;">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i data-feather="check-circle" style="width: 16px; height: 16px; color: #4ECDC4; margin-right: 10px;"></i>
+                                    <span style="color: white; font-size: 12px;">Access to student health analytics</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i data-feather="check-circle" style="width: 16px; height: 16px; color: #4ECDC4; margin-right: 10px;"></i>
+                                    <span style="color: white; font-size: 12px;">Schedule wellness programs</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="check-circle" style="width: 16px; height: 16px; color: #4ECDC4; margin-right: 10px;"></i>
+                                    <span style="color: white; font-size: 12px;">Track intervention effectiveness</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <span class="badge bg-white text-dark px-3 py-2 rounded-pill" style="font-size: 11px;">
+                                    <i data-feather="check" style="width:12px;height:12px;margin-right:4px;"></i>
+                                    Institution Verified
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Health Worker Registration Form (Wider) -->
+                <div class="col-lg-8 col-md-8 p-0">
+                    <div class="form-container">
+                        <div class="professional-logo">
+                            <div class="logo-icon-professional">
+                                <i data-feather="briefcase"></i>
+                            </div>
+                            <div>
+                                <h3 class="professional-title">Health Worker Registration</h3>
+                            </div>
+                        </div>
+                        <p class="professional-subtitle">Fill in your professional details to join as a healthcare provider</p>
+
+                        <form action="register-healthworker.php" method="POST" enctype="multipart/form-data">
+                            <!-- Professional Information - 3 Columns -->
+                            <div class="section-title">
+                                <i data-feather="user-check"></i> Professional Information
+                            </div>
+
+                            <div class="form-row-three">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name <span class="required-star">*</span></label>
+                                    <input class="form-control" type="text" name="fullname" placeholder="Dr. John Smith" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Employee ID <span class="required-star">*</span></label>
+                                    <input class="form-control" type="text" name="employee_id" placeholder="EMP2023001" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">License No. <span class="required-star">*</span></label>
+                                    <input class="form-control" type="text" name="license_no" placeholder="MCI-12345" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-three">
+                                <div class="form-group">
+                                    <label class="form-label">Professional Title <span class="required-star">*</span></label>
+                                    <select class="form-select" name="title" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="Dr.">Dr. (Medical Doctor)</option>
+                                        <option value="Nurse">Registered Nurse (RN)</option>
+                                        <option value="Nutritionist">Nutritionist</option>
+                                        <option value="Physiotherapist">Physiotherapist</option>
+                                        <option value="Counselor">Health Counselor</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Specialization <span class="required-star">*</span></label>
+                                    <input class="form-control" type="text" name="specialization" placeholder="e.g., General Medicine">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Experience</label>
+                                    <select class="form-select" name="experience">
+                                        <option value="" selected>Select years</option>
+                                        <option value="0-2">0-2 years</option>
+                                        <option value="3-5">3-5 years</option>
+                                        <option value="6-10">6-10 years</option>
+                                        <option value="10+">10+ years</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Institution Details - 3 Columns -->
+                            <div class="section-title">
+                                <i data-feather="home"></i> Institution Details
+                            </div>
+
+                            <div class="form-row-three">
+                                <div class="form-group">
+                                    <label class="form-label">Department <span class="required-star">*</span></label>
+                                    <select class="form-select" name="department" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="Student Health Center">Health Center</option>
+                                        <option value="Counseling Services">Counseling</option>
+                                        <option value="Sports Medicine">Sports Medicine</option>
+                                        <option value="Nutrition Services">Nutrition</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Campus</label>
+                                    <input class="form-control" type="text" name="campus" placeholder="Main Campus">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Office Hours</label>
+                                    <input class="form-control" type="text" name="office_hours" placeholder="Mon-Fri 9AM-5PM">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Office Address</label>
+                                <textarea class="form-control" name="address" rows="2" placeholder="Building name, room number"></textarea>
+                            </div>
+
+                            <!-- Contact Information - 3 Columns -->
+                            <div class="section-title">
+                                <i data-feather="mail"></i> Contact Information
+                            </div>
+
+                            <div class="form-row-three">
+                                <div class="form-group">
+                                    <label class="form-label">Institution Email <span class="required-star">*</span></label>
+                                    <input class="form-control" type="email" name="email" placeholder="dr.name@institution.edu" required>
+                                    <span class="input-hint">Official email only</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone <span class="required-star">*</span></label>
+                                    <input class="form-control" type="tel" name="phone" placeholder="+91 98765 43210" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Alt Phone</label>
+                                    <input class="form-control" type="tel" name="alt_phone" placeholder="Optional">
+                                </div>
+                            </div>
+
+                            <!-- Verification Documents - 2 Columns -->
+                            <div class="section-title">
+                                <i data-feather="file-text"></i> Verification Documents
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Upload License <span class="required-star">*</span></label>
+                                    <div class="id-card-preview" onclick="document.getElementById('license').click();">
+                                        <i data-feather="upload-cloud"></i>
+                                        <span style="font-size: 12px;">Click to upload license (PDF/JPG)</span>
+                                    </div>
+                                    <input type="file" id="license" name="license_file" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">ID Card (Optional)</label>
+                                    <div class="id-card-preview" onclick="document.getElementById('idcard').click();">
+                                        <i data-feather="upload-cloud"></i>
+                                        <span style="font-size: 12px;">Click to upload staff ID</span>
+                                    </div>
+                                    <input type="file" id="idcard" name="idcard_file" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="verification-badge">
+                                <i data-feather="info"></i>
+                                Verification takes 24-48 hours
+                            </div>
+
+                            <!-- Account Security - 2 Columns -->
+                            <div class="section-title">
+                                <i data-feather="lock"></i> Account Security
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Password <span class="required-star">*</span></label>
+                                    <input class="form-control" type="password" name="password" placeholder="Create password" required minlength="8">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Confirm Password <span class="required-star">*</span></label>
+                                    <input class="form-control" type="password" name="confirm_password" placeholder="Confirm password" required>
+                                </div>
+                            </div>
+
+                            <!-- Terms (Now in one line) -->
+                            <div class="form-row">
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" name="terms" id="terms" required>
+                                    <label for="terms">Information is accurate and I'm a licensed professional *</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" name="confidentiality" id="confidentiality" required>
+                                    <label for="confidentiality">I agree to maintain confidentiality *</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-register-professional">
+                                Submit for Verification <i data-feather="arrow-right"></i>
+                            </button>
+
+                            <div class="login-link">
+                                Already have an account? <a href="healthworker-login.php">Sign In</a>
+                                <span class="role-badge">Health Worker</span>
+                            </div>
+
+                            <div class="text-center mt-2">
+                                <small class="text-muted">© 2023 Health & Fitness Tracker</small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/libs/jquery/dist/jquery.min.js "></script>
+    <script src="assets/libs/popper.js/dist/umd/popper.min.js "></script>
+    <script src="assets/libs/bootstrap/dist/js/bootstrap.min.js "></script>
+    <script src="assets/libs/feather-icons/dist/feather.min.js"></script>
+    
+    <script>
+        $(".preloader").fadeOut();
+        feather.replace();
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="password"]').value;
+            const confirm = document.querySelector('input[name="confirm_password"]').value;
+            
+            if(password !== confirm) {
+                e.preventDefault();
+                alert('Passwords do not match! Please try again.');
+            }
+        });
+
+        // File upload display
+        document.getElementById('license').addEventListener('change', function(e) {
+            if(e.target.files.length > 0) {
+                alert('License file selected: ' + e.target.files[0].name);
+            }
+        });
+
+        document.getElementById('idcard').addEventListener('change', function(e) {
+            if(e.target.files.length > 0) {
+                alert('ID card file selected: ' + e.target.files[0].name);
+            }
+        });
+    </script>
+</body>
+
+</html>
